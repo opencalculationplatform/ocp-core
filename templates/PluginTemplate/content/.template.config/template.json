@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "OCP contributors",
+  "classifications": [ "OCP", "Plugin", "Library" ],
+  "identity": "OCP.Plugin.Template",
+  "name": "OCP plugin",
+  "shortName": "ocp-plugin",
+  "description": "A plugin for Open Calculation Platform: a function, a worksheet component, a setting and its tests.",
+  "sourceName": "MyCompany.MyPlugin",
+  "preferNameDirectory": true,
+  "tags": { "language": "C#", "type": "project" },
+  "symbols": {
+    "pluginId": {
+      "type": "parameter",
+      "datatype": "text",
+      "description": "The plugin's id: lower case, words separated by dots or hyphens, e.g. com.mycompany.hvac.",
+      "defaultValue": "com.mycompany.myplugin",
+      "replaces": "com.mycompany.myplugin"
+    },
+    "publisher": {
+      "type": "parameter",
+      "datatype": "text",
+      "description": "Who publishes the plugin.",
+      "defaultValue": "My Company",
+      "replaces": "My Company"
+    }
+  }
+}

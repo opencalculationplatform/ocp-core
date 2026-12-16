@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The contracts between OCP and its plugins: the only OCP assembly (with OCP.Core, whose
+    units and quantities it uses) a plugin compiles against. It is versioned on its own, see
+    PluginApi.Version, and changes to it follow docs/Plugins/ApiVersioning.md.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\OCP.Core\OCP.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Every public type and member of the plugin API is documented. -->
+    <NoWarn>CS1573</NoWarn>
+    <WarningsAsErrors>$(WarningsAsErrors);CS1591</WarningsAsErrors>
+  </PropertyGroup>
+
+</Project>

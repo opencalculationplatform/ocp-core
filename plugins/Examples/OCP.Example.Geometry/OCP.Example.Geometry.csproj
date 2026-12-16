@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    An example OCP plugin, built only against the plugin SDK, as a third party would build one.
+    Outside this repository, replace the ProjectReference and Import below with:
+      <PackageReference Include="OCP.Plugin.SDK" Version="0.1.0" ExcludeAssets="runtime" />
+    (the package imports the packaging targets by itself). See docs/Plugins/DeveloperGuide.md.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Builds as a plugin: its dependencies are copied next to it and listed in its .deps.json. -->
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- OCP provides the SDK at run time: compile against it, do not ship it. -->
+    <ProjectReference Include="..\..\..\src\OCP.Plugin.SDK\OCP.Plugin.SDK.csproj" Private="false" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <Import Project="..\..\..\src\OCP.Plugin.SDK\build\OCP.Plugin.SDK.targets" />
+
+</Project>

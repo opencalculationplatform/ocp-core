@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\OCP.Core\OCP.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Mathcad interop (its own project, outside the open engine) uses a few of the engine's internals. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="OCP.Interop.Mathcad" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

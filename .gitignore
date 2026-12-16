@@ -1,0 +1,24 @@
+# Build output
+bin/
+obj/
+
+# Test results and coverage
+TestResults/
+*.coverage
+coverage*.xml
+
+# IDE and editor files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.rsuser
+
+# WebView2 data folders created next to the executable when run from an IDE
+*.WebView2/
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store

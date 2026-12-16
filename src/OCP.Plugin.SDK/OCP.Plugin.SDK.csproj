@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    What plugin developers reference: the plugin API (OCP.Plugin.Abstractions, OCP.Core) plus
+    helpers that make plugins short to write, and the build targets that package a plugin
+    (build/OCP.Plugin.SDK.targets). OCP ships this assembly and shares it with every plugin.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\OCP.Core\OCP.Core.csproj" />
+    <ProjectReference Include="..\OCP.Plugin.Abstractions\OCP.Plugin.Abstractions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- In the NuGet package, build/ is imported into every project that references it. -->
+    <None Include="build\OCP.Plugin.SDK.targets" Pack="true" PackagePath="build\OCP.Plugin.SDK.targets" />
+    <None Include="build\OCP.Plugin.SDK.targets" Pack="true" PackagePath="buildTransitive\OCP.Plugin.SDK.targets" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NoWarn>CS1573</NoWarn>
+    <WarningsAsErrors>$(WarningsAsErrors);CS1591</WarningsAsErrors>
+    <IsPackable>true</IsPackable>
+    <PackageId>OCP.Plugin.SDK</PackageId>
+    <Description>Build plugins for Open Calculation Platform (OCP): the plugin API, helpers and packaging targets.</Description>
+    <PackageTags>ocp;calculation;plugin;engineering</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/opencalculationplatform/ocp-core</PackageProjectUrl>
+  </PropertyGroup>
+
+</Project>

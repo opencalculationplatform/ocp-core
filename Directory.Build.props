@@ -1,0 +1,32 @@
+<Project>
+
+  <!--
+    The version of Open Calculation Platform (OCP), for every project. A release is built from a tag such as v0.2.0 (see
+    .github/workflows/build.yml): its number is the version. Any other build is the version
+    below. Each build also records the commit it was built from, shown in File > About.
+  -->
+  <PropertyGroup>
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <VersionPrefix Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(GITHUB_REF_NAME)', '^v\d+\.\d+\.\d+$'))">$([System.String]::Copy('$(GITHUB_REF_NAME)').Substring(1))</VersionPrefix>
+    <Product>Open Calculation Platform</Product>
+    <Authors>OCP contributors</Authors>
+    <Company>Open Calculation Platform</Company>
+    <Copyright>Open Calculation Platform contributors</Copyright>
+    <!-- Every public API is documented; the XML files also feed the plugin SDK's IntelliSense. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Missing XML comments (and records documenting only some parameters, CS1573) are not errors in the application and the tests; libraries are held to it in their own projects. -->
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+  </PropertyGroup>
+
+  <!-- The commit, as +6bafe4a after the version; none when git is not there. -->
+  <Target Name="OcpSourceRevision" BeforeTargets="InitializeSourceControlInformation;GetAssemblyVersion" Condition="'$(SourceRevisionId)' == ''">
+    <Exec Command="git rev-parse --short HEAD" ConsoleToMSBuild="true" IgnoreExitCode="true" StandardOutputImportance="low" StandardErrorImportance="low" WorkingDirectory="$(MSBuildThisFileDirectory)">
+      <Output TaskParameter="ConsoleOutput" PropertyName="OcpCommit" />
+      <Output TaskParameter="ExitCode" PropertyName="OcpGitExit" />
+    </Exec>
+    <PropertyGroup Condition="'$(OcpGitExit)' == '0'">
+      <SourceRevisionId>$(OcpCommit)</SourceRevisionId>
+    </PropertyGroup>
+  </Target>
+
+</Project>

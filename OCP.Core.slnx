@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OCP.Core/OCP.Core.csproj" />
+    <Project Path="src/OCP.Engine/OCP.Engine.csproj" />
+    <Project Path="src/OCP.Plugin.Abstractions/OCP.Plugin.Abstractions.csproj" />
+    <Project Path="src/OCP.Plugin.Runtime/OCP.Plugin.Runtime.csproj" />
+    <Project Path="src/OCP.Plugin.SDK/OCP.Plugin.SDK.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OCP.Engine.Tests/OCP.Engine.Tests.csproj" />
+    <Project Path="tests/OCP.Plugins.Tests/OCP.Plugins.Tests.csproj" />
+  </Folder>
+  <Folder Name="/plugins/">
+    <Project Path="plugins/Examples/OCP.Example.Geometry/OCP.Example.Geometry.csproj" />
+    <Project Path="plugins/Examples/OCP.Example.Geometry.Tests/OCP.Example.Geometry.Tests.csproj" />
+  </Folder>
+</Solution>

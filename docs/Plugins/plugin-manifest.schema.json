@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ocp/plugin-manifest-1.schema.json",
+  "title": "OCP plugin manifest (plugin.json), manifest version 1",
+  "description": "Describes an Open Calculation Platform plugin. OCP checks every rule here (OCP.Plugin.Runtime.ManifestReader) and refuses a manifest that breaks one.",
+  "type": "object",
+  "required": [ "manifestVersion", "id", "name", "version", "description", "publisher", "apiVersion", "entry" ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "manifestVersion": { "const": 1, "description": "The version of this manifest format." },
+    "id": {
+      "type": "string",
+      "pattern": "^(?=.{3,64}$)[a-z0-9]+([.-][a-z0-9]+)*$",
+      "description": "Unique id, e.g. com.contoso.hvac. Saved in worksheets with every component: never change it."
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d{0,8})\\.(0|[1-9]\\d{0,8})\\.(0|[1-9]\\d{0,8})(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?(\\+[0-9A-Za-z.-]+)?$",
+      "description": "Semantic version of the plugin."
+    },
+    "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "publisher": {
+      "type": "object",
+      "required": [ "name" ],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" }
+      }
+    },
+    "license": { "type": "string", "maxLength": 100, "description": "SPDX expression, e.g. MIT." },
+    "homepage": { "type": "string", "format": "uri", "pattern": "^https?://" },
+    "apiVersion": {
+      "type": "string",
+      "pattern": "^\\d{1,4}\\.\\d{1,4}$",
+      "description": "The plugin API version built against. Loaded when the major equals OCP's and the minor is at most OCP's."
+    },
+    "entry": {
+      "type": "object",
+      "required": [ "assembly", "type" ],
+      "properties": {
+        "assembly": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,128}\\.dll$", "description": "File name of the entry assembly in the plugin's folder (no path)." },
+        "type": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$", "description": "Full name of the type implementing OCP.Plugin.Abstractions.IOcpPlugin." }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [ "id", "version" ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^(?=.{3,64}$)[a-z0-9]+([.-][a-z0-9]+)*$" },
+          "version": { "type": "string", "pattern": "^(>=|\\^)?\\d+\\.\\d+\\.\\d+.*$", "description": "1.2.0 (exactly), >=1.2.0, or ^1.2.0 (same major; ^0.x stays within 0.x)." }
+        }
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "items": { "enum": [ "filesystem.read", "filesystem.write", "network", "process" ] },
+      "description": "Declared to the user. Not enforced: plugins run with the user's rights (docs/Plugins/Security.md)."
+    },
+    "categories": { "type": "array", "maxItems": 50, "items": { "type": "string", "minLength": 1, "maxLength": 100 } },
+    "edition": { "enum": [ "community", "premium", "enterprise" ], "default": "community" }
+  }
+}

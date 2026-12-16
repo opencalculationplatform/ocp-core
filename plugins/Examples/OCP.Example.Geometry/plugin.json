@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../docs/Plugins/plugin-manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "ocp.example.geometry",
+  "name": "Example: Regular Polygons",
+  "version": "0.1.0",
+  "description": "An example plugin for developers: functions, a worksheet component, a unit, a setting, a command and a template for regular polygons.",
+  "publisher": { "name": "OCP contributors" },
+  "license": "MIT",
+  "apiVersion": "1.0",
+  "entry": {
+    "assembly": "OCP.Example.Geometry.dll",
+    "type": "OCP.Example.Geometry.GeometryPlugin"
+  },
+  "dependencies": [],
+  "permissions": [],
+  "categories": [ "Mathematics", "Examples" ]
+}

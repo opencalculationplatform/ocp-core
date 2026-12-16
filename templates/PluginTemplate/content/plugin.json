@@ -1,0 +1,17 @@
+{
+  "manifestVersion": 1,
+  "id": "com.mycompany.myplugin",
+  "name": "MyCompany.MyPlugin",
+  "version": "1.0.0",
+  "description": "Describe in one or two sentences what the plugin calculates.",
+  "publisher": { "name": "My Company" },
+  "license": "MIT",
+  "apiVersion": "1.0",
+  "entry": {
+    "assembly": "MyCompany.MyPlugin.dll",
+    "type": "MyCompany.MyPlugin.MyPlugin"
+  },
+  "dependencies": [],
+  "permissions": [],
+  "categories": [ "Mathematics" ]
+}

@@ -1,0 +1,9 @@
+# Normalise text files to LF in the repository; Git converts on checkout as configured.
+* text=auto
+
+# Bundled third-party assets are stored exactly as shipped.
+src/StructCalc.App/wwwroot/mathlive/** -text
+*.woff2 binary
+*.png binary
+*.pdf binary
+*.engcal binary

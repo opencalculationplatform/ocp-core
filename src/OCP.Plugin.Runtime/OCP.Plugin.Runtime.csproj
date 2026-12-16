@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Finds, checks, loads and runs plugins, and connects what they contribute to the engine.
+    No user interface: the application shows it, and tests and other hosts use it directly.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\OCP.Core\OCP.Core.csproj" />
+    <ProjectReference Include="..\OCP.Engine\OCP.Engine.csproj" />
+    <ProjectReference Include="..\OCP.Plugin.Abstractions\OCP.Plugin.Abstractions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="OCP.Plugins.Tests" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NoWarn>CS1573</NoWarn>
+    <WarningsAsErrors>$(WarningsAsErrors);CS1591</WarningsAsErrors>
+  </PropertyGroup>
+
+</Project>

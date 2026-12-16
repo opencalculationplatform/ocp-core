@@ -1,0 +1,34 @@
+<Project>
+
+  <!--
+    Packages a plugin after each build: $(OutDir) without OCP's own shared assemblies, zipped
+    into $(OcpPluginPackageFolder)$(AssemblyName)-$(Version).ocpplugin, ready to install in
+    OCP's Plugin Manager. Set OcpPackPlugin to false to skip it.
+
+    The plugin's plugin.json (next to the project) is copied to the output automatically.
+  -->
+  <PropertyGroup>
+    <OcpPackPlugin Condition="'$(OcpPackPlugin)' == ''">true</OcpPackPlugin>
+    <OcpPluginPackageFolder Condition="'$(OcpPluginPackageFolder)' == ''">$(MSBuildProjectDirectory)\bin\packages\</OcpPluginPackageFolder>
+  </PropertyGroup>
+
+  <ItemGroup Condition="Exists('$(MSBuildProjectDirectory)\plugin.json')">
+    <None Include="$(MSBuildProjectDirectory)\plugin.json" CopyToOutputDirectory="PreserveNewest" Link="plugin.json" />
+  </ItemGroup>
+
+  <Target Name="OcpPackPlugin" AfterTargets="Build" Condition="'$(OcpPackPlugin)' == 'true' And Exists('$(MSBuildProjectDirectory)\plugin.json')">
+    <PropertyGroup>
+      <_OcpStaging>$(IntermediateOutputPath)ocpplugin\</_OcpStaging>
+      <_OcpPackage>$(OcpPluginPackageFolder)$(AssemblyName)-$(Version).ocpplugin</_OcpPackage>
+    </PropertyGroup>
+    <ItemGroup>
+      <_OcpFile Include="$(OutDir)**\*" Exclude="$(OutDir)OCP.Core.*;$(OutDir)OCP.Plugin.Abstractions.*;$(OutDir)OCP.Plugin.SDK.*" />
+    </ItemGroup>
+    <RemoveDir Directories="$(_OcpStaging)" />
+    <Copy SourceFiles="@(_OcpFile)" DestinationFiles="@(_OcpFile->'$(_OcpStaging)%(RecursiveDir)%(Filename)%(Extension)')" />
+    <MakeDir Directories="$(OcpPluginPackageFolder)" />
+    <ZipDirectory SourceDirectory="$(_OcpStaging)" DestinationFile="$(_OcpPackage)" Overwrite="true" />
+    <Message Importance="high" Text="OCP plugin package: $(_OcpPackage)" />
+  </Target>
+
+</Project>
