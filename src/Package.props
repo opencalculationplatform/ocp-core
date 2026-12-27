@@ -1,0 +1,24 @@
+<Project>
+
+  <!--
+    What OCP's NuGet packages share (OCP.Core, OCP.Plugin.Abstractions, OCP.Plugin.SDK and
+    OCP.Plugin.Templates): published at each release, with OCP's version (docs/Releasing.md).
+    Each package sets its own PackageLicenseExpression.
+  -->
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageProjectUrl>https://github.com/opencalculationplatform/ocp-core</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/opencalculationplatform/ocp-core</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>ocp;open-calculation-platform;engineering;calculation;units;plugin</PackageTags>
+    <PackageReleaseNotes>https://github.com/opencalculationplatform/ocp/releases</PackageReleaseNotes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)Package\icon.png" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)Package\README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+</Project>

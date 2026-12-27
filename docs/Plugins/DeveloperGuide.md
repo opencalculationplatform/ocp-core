@@ -8,25 +8,30 @@ Structural Engineering plugin that ships with OCP is built the same way).
 ## 1. Create the project
 
 ```
-dotnet new install templates/PluginTemplate/content
+dotnet new install OCP.Plugin.Templates
 dotnet new ocp-plugin -n Contoso.Hvac --pluginId com.contoso.hvac --publisher "Contoso"
 ```
+
+(From a checkout of this repository instead: `dotnet new install templates/PluginTemplate/content`.)
 
 This makes `Contoso.Hvac.csproj`, `plugin.json` and `MyPlugin.cs` with a function, a
 component and a setting. Edit `plugin.json` (see [Manifest.md](Manifest.md)).
 
 ## 2. Reference the SDK
 
-The template references the `OCP.Plugin.SDK` NuGet package with `ExcludeAssets="runtime"`:
-the plugin compiles against the SDK, and OCP provides it at run time. Until the package is
-published, build against a local OCP checkout:
+The template references the [`OCP.Plugin.SDK`](https://www.nuget.org/packages/OCP.Plugin.SDK)
+NuGet package, at the version of the OCP release it came with, with `ExcludeAssets="runtime"`:
+the plugin compiles against the SDK, and OCP provides it at run time. The SDK, the plugin API
+(`OCP.Plugin.Abstractions`) and `OCP.Core` are published at each OCP release, with OCP's
+version. A plugin built against a newer SDK than a user's OCP may use API that OCP does not
+have yet: reference the oldest SDK whose API the plugin needs, and set `apiVersion` in
+`plugin.json` to match ([ApiVersioning.md](ApiVersioning.md)).
+
+To build against a local checkout of OCP's source instead:
 
 ```
-dotnet build -p:OcpSource=C:\src\ocp
+dotnet build -p:OcpSource=C:\src\ocp-core
 ```
-
-To make the package yourself: `dotnet pack src/OCP.Plugin.SDK -c Release -o <feed>` and add
-`<feed>` as a NuGet source.
 
 The SDK gives you `OCP.Plugin.Abstractions` (the contracts), `OCP.Core` (units, quantities,
 dimensions), and helpers: `OcpPlugin` (entry point base), `Arguments` (checked function

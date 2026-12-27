@@ -1,9 +1,14 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <PackageId>OCP.Core</PackageId>
+    <Description>Open Calculation Platform's document model: units, quantities and dimensions (which the plugin API uses), number formatting and the .ocp worksheet format.</Description>
+    <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
   </PropertyGroup>
+
+  <Import Project="..\Package.props" />
 
 </Project>

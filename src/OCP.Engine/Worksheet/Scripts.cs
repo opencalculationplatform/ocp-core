@@ -95,6 +95,8 @@ public sealed class PythonScriptHost(string python = "python", TimeSpan? timeLim
 {
     private readonly TimeSpan _limit = timeLimit ?? TimeSpan.FromSeconds(10);
 
+    private string NotFound => $"Python was not found ('{python}'). Install Python 3 from python.org, with 'Add to PATH'.";
+
     // Reads {code, inputs, outputs} on stdin, runs the code with the inputs as variables, writes
     // the outputs as JSON on stdout (numpy arrays and numbers turned into lists and floats).
     private const string Runner = """
@@ -141,8 +143,15 @@ public sealed class PythonScriptHost(string python = "python", TimeSpan? timeLim
             using var process = Process.Start(start);
             if (process is null)
                 return new ScriptOutcome(null, "Python could not be started.");
-            process.StandardInput.Write(JsonSerializer.Serialize(new { code = request.Code, inputs = request.Inputs, outputs = request.Outputs }));
-            process.StandardInput.Close();
+            try
+            {
+                process.StandardInput.Write(JsonSerializer.Serialize(new { code = request.Code, inputs = request.Inputs, outputs = request.Outputs }));
+                process.StandardInput.Close();
+            }
+            catch (IOException)
+            {
+                // It ended without reading its input: what it wrote, below, says why.
+            }
             var output = process.StandardOutput.ReadToEndAsync();
             var error = process.StandardError.ReadToEndAsync();
             if (!process.WaitForExit(_limit))
@@ -152,6 +161,9 @@ public sealed class PythonScriptHost(string python = "python", TimeSpan? timeLim
             }
             var text = output.Result;
             var marker = text.LastIndexOf("\u0001OCP", StringComparison.Ordinal);
+            // Without Python, Windows has a "python" of its own that only points to the Microsoft Store.
+            if (marker < 0 && error.Result.Contains("Python was not found", StringComparison.Ordinal))
+                return new ScriptOutcome(null, NotFound);
             if (process.ExitCode != 0 || marker < 0)
                 return new ScriptOutcome(null, LastLine(error.Result) ?? "The script failed.");
             var outputs = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(text[(marker + 4)..]);
@@ -159,7 +171,7 @@ public sealed class PythonScriptHost(string python = "python", TimeSpan? timeLim
         }
         catch (System.ComponentModel.Win32Exception)
         {
-            return new ScriptOutcome(null, $"Python was not found ('{python}'). Install Python 3 from python.org, with 'Add to PATH'.");
+            return new ScriptOutcome(null, NotFound);
         }
         catch (Exception e) when (e is IOException or InvalidOperationException or JsonException)
         {

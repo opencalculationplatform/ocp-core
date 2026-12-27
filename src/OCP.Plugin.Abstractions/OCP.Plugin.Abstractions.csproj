@@ -16,6 +16,11 @@
     <!-- Every public type and member of the plugin API is documented. -->
     <NoWarn>CS1573</NoWarn>
     <WarningsAsErrors>$(WarningsAsErrors);CS1591</WarningsAsErrors>
+    <PackageId>OCP.Plugin.Abstractions</PackageId>
+    <Description>The plugin API of Open Calculation Platform (OCP): the contracts between OCP and its plugins. Plugins reference OCP.Plugin.SDK, which brings it.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
+
+  <Import Project="..\Package.props" />
 
 </Project>

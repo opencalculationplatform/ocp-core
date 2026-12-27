@@ -22,12 +22,11 @@
     <Nullable>enable</Nullable>
     <NoWarn>CS1573</NoWarn>
     <WarningsAsErrors>$(WarningsAsErrors);CS1591</WarningsAsErrors>
-    <IsPackable>true</IsPackable>
     <PackageId>OCP.Plugin.SDK</PackageId>
     <Description>Build plugins for Open Calculation Platform (OCP): the plugin API, helpers and packaging targets.</Description>
-    <PackageTags>ocp;calculation;plugin;engineering</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/opencalculationplatform/ocp-core</PackageProjectUrl>
   </PropertyGroup>
+
+  <Import Project="..\Package.props" />
 
 </Project>

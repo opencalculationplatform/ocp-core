@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The NuGet package of the plugin template: dotnet new install OCP.Plugin.Templates, then
+    dotnet new ocp-plugin. The template's project references OCP.Plugin.SDK at the version
+    packed alongside it (written in at pack time; PluginTemplate/content keeps a placeholder).
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <PackageId>OCP.Plugin.Templates</PackageId>
+    <PackageType>Template</PackageType>
+    <Description>dotnet new ocp-plugin: a plugin for Open Calculation Platform (OCP), with a function, a worksheet component and a setting.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IncludeContentInPack>true</IncludeContentInPack>
+    <ContentTargetFolders>content</ContentTargetFolders>
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+    <TemplateProject>PluginTemplate\content\MyCompany.MyPlugin.csproj</TemplateProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="PluginTemplate\content\**\*" Exclude="$(TemplateProject);PluginTemplate\content\**\bin\**;PluginTemplate\content\**\obj\**"
+             PackagePath="content\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- The template's project, with the SDK version of this release. -->
+  <Target Name="OcpTemplateProject" BeforeTargets="_GetPackageFiles">
+    <PropertyGroup>
+      <_OcpProjectText>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\$(TemplateProject)'))</_OcpProjectText>
+      <_OcpProjectText>$([System.Text.RegularExpressions.Regex]::Replace($(_OcpProjectText), 'Include="OCP.Plugin.SDK" Version="[^"]*"', 'Include="OCP.Plugin.SDK" Version="$(PackageVersion)"'))</_OcpProjectText>
+      <_OcpProjectFile>$(IntermediateOutputPath)template\MyCompany.MyPlugin.csproj</_OcpProjectFile>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_OcpProjectFile)" Lines="$([MSBuild]::Escape($(_OcpProjectText)))" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <Content Include="$(_OcpProjectFile)" PackagePath="content\MyCompany.MyPlugin.csproj" />
+    </ItemGroup>
+  </Target>
+
+  <Import Project="..\src\Package.props" />
+
+</Project>
