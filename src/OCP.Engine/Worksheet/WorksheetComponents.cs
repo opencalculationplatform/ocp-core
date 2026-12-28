@@ -181,6 +181,7 @@ public sealed class WorksheetComponents(IEnumerable<WorksheetComponent> componen
         // Its formulas, as worked out: each calculated definition with its value.
         var inputs = spec.Inputs.Select(i => i.Name).ToHashSet(StringComparer.Ordinal);
         var steps = new List<ComponentReportLine>();
+        var shownIn = new Dictionary<string, Unit>(StringComparer.Ordinal);   // as the formula says: ΔU := … = V
         foreach (var region in component.Worksheet.InEvaluationOrder())
         {
             if (!results.TryGetValue(region.Id, out var result))
@@ -198,6 +199,8 @@ public sealed class WorksheetComponents(IEnumerable<WorksheetComponent> componen
             }
             if (DocumentCalculator.DefinedName(result.Text) is not { } name || inputs.Contains(name) || ResultFormatting.ToText(result.Line, format) is not { } shown)
                 continue;
+            if (result.Line?.DisplayUnit is { } named)
+                shownIn[name] = named;
             var formula = result.Text![(result.Text.IndexOf(":=", StringComparison.Ordinal) + 2)..].Trim();
             steps.Add(new ComponentReportLine("step", string.Empty, name, Pretty(formula), shown, null) { Latex = RightSide(region.Content) });
         }
@@ -213,7 +216,10 @@ public sealed class WorksheetComponents(IEnumerable<WorksheetComponent> componen
             if (defined.GetValueOrDefault(result.Name) is VariableBinding { Value: ScalarValue scalar })
             {
                 value0 ??= scalar.Quantity;
-                resultLines.Add(new ComponentReportLine("value", result.Label?.Trim() ?? string.Empty, result.Name, string.Empty, SketchEvaluator.Write(scalar.Quantity, units, format), null));
+                resultLines.Add(new ComponentReportLine("value", result.Label?.Trim() ?? string.Empty, result.Name, string.Empty,
+                    shownIn.TryGetValue(result.Name, out var unit) && unit.Dimension == scalar.Quantity.Dimension && !unit.Dimension.IsDimensionless
+                        ? SketchEvaluator.Write(scalar.Quantity, unit, format)
+                        : SketchEvaluator.Write(scalar.Quantity, units, format), null));
             }
             else
             {
@@ -364,9 +370,9 @@ public sealed class WorksheetComponents(IEnumerable<WorksheetComponent> componen
     private static bool IsPlainNumber(string written) =>
         System.Text.RegularExpressions.Regex.IsMatch(written, @"^\s*-?[0-9.]+(?:[eE][-+]?[0-9]+)?\s*$");
 
-    // A value as a person writes it: 2m → 2 m, 600kN → 600 kN.
+    // A value as a person writes it: 2m → 2 m, 90°C → 90 °C.
     private static string Spaced(string value) =>
-        System.Text.RegularExpressions.Regex.Replace(value, @"^(-?[0-9.]+(?:[eE][-+]?[0-9]+)?)(?=\p{L})", "$1 ");
+        System.Text.RegularExpressions.Regex.Replace(value, @"^(-?[0-9.]+(?:[eE][-+]?[0-9]+)?)(?=\p{L}|°[CF])", "$1 ");
 
     // EngCal text as a reader writes it: (N)/((B*L)) → N/(B·L).
     private static string Pretty(string formula)

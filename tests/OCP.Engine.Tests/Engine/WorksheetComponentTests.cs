@@ -49,6 +49,32 @@ public class WorksheetComponentTests
         Assert.StartsWith("Bearing pressure σ = ", report.Summary, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void A_temperature_starts_the_form_with_its_unit_apart()
+    {
+        var worksheet = new WorksheetDocument([new Region(RegionId.New(), RegionKind.Math, 0, 0, @"T\coloneq 90\,\mathrm{°C}")]);
+        Assert.Equal("90 °C", WorksheetComponents.DefaultOf(worksheet, "T"));
+    }
+
+    [Fact]
+    public void A_result_shows_in_the_unit_its_formula_names()
+    {
+        var worksheet = new WorksheetDocument(
+        [
+            new Region(RegionId.New(), RegionKind.Math, 0, 0, @"I\coloneq 80\,\mathrm{A}"),
+            new Region(RegionId.New(), RegionKind.Math, 0, 40, @"R\coloneq 0.05\,\mathrm{\Omega}"),
+            new Region(RegionId.New(), RegionKind.Math, 0, 80, @"\Delta U\coloneq I\cdot R=\mathrm{V}"),
+            new Region(RegionId.New(), RegionKind.Math, 0, 120, @"P\coloneq\Delta U\cdot I"),
+        ]);
+        var spec = new WorksheetComponentSpec("drop", "Voltage drop", "Electrical", string.Empty, 1,
+            [new("I", "Current"), new("R", "Resistance")], [new("ΔU", "Voltage drop"), new("P", "Loss")]);
+        var components = new WorksheetComponents([new WorksheetComponent(spec, worksheet)], UnitPreferences.Si);
+        var outcome = components.Calculate(new ComponentRequest("r", WorksheetComponents.PluginId, "drop", 1,
+            new Dictionary<string, Quantity> { ["in1"] = new(80, Dimensions.Current), ["in2"] = new(0.05, Dimensions.Resistance) }, new Dictionary<string, string>(), new Dictionary<string, string>()));
+
+        Assert.Equal(["4 V", "320 W"], outcome.Report!.Sections[2].Lines.Select(l => l.Value));   // the second names none: the worksheet's
+    }
+
     // A component whose worksheet uses the footing: two footings side by side, W wide each.
     private static WorksheetComponent TwoFootings(string inner = "pad-footing", string id = "two-footings")
     {
